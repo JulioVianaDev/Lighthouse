@@ -1,0 +1,1018 @@
+openapi: 3.0.0
+paths:
+  /:
+    get:
+      description: Returns a hello message from the API
+      operationId: AppController_getHello
+      parameters: []
+      responses:
+        "200":
+          description: Hello message
+          content:
+            application/json:
+              schema:
+                example: Hello World!
+      summary: Get hello message
+      tags: &a1
+        - app
+  /ping:
+    get:
+      description: Returns the health status of the API
+      operationId: AppController_ping
+      parameters: []
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+      summary: Health check
+      tags: *a1
+  /products:
+    get:
+      description: Get a paginated list of products with optional filters (search,
+        price range, expiration, sorting)
+      operationId: ProductsController_getProducts
+      parameters:
+        - name: search
+          required: false
+          in: query
+          description: Search term to filter products by name
+          schema:
+            example: Google
+            type: string
+        - name: minPrice
+          required: false
+          in: query
+          description: Minimum price filter (in dollars)
+          schema:
+            example: 10
+            type: number
+        - name: maxPrice
+          required: false
+          in: query
+          description: Maximum price filter (in dollars)
+          schema:
+            example: 100
+            type: number
+        - name: expirationStart
+          required: false
+          in: query
+          description: Start date for expiration filter (ISO date string)
+          schema:
+            example: 2024-01-01
+            type: string
+        - name: expirationEnd
+          required: false
+          in: query
+          description: End date for expiration filter (ISO date string)
+          schema:
+            example: 2024-12-31
+            type: string
+        - name: order
+          required: false
+          in: query
+          description: Sort order for products
+          schema:
+            example: price-asc
+            enum:
+              - name-a-z
+              - name-z-a
+              - price-asc
+              - price-desc
+              - expiration-asc
+              - expiration-desc
+            type: string
+        - name: page
+          required: false
+          in: query
+          description: Page number for pagination
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: pageSize
+          required: false
+          in: query
+          description: Number of items per page
+          schema:
+            minimum: 1
+            default: 10
+            example: 10
+            type: number
+      responses:
+        "200":
+          description: List of products retrieved successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  data:
+                    - sku: 120P90
+                      name: Google Home
+                      price: 49.99
+                    - sku: 43N23P
+                      name: MacBook Pro
+                      price: 5399.99
+                  metadata:
+                    page: 1
+                    hasNextPage: false
+                    total: 2
+                    hasPreviousPage: false
+      summary: Search and list products
+      tags: &a2
+        - products
+    post:
+      description: Create a new product with SKU, name, and price. Price will be
+        converted from dollars to cents for storage.
+      operationId: ProductsController_createProduct
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductDto"
+      responses:
+        "201":
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  sku: 120P90
+                  name: Google Home
+                  price: 49.99
+        "400":
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 400
+                  message:
+                    - SKU must contain only uppercase letters and numbers
+                    - price must be greater than 0
+                  error: Bad Request
+      summary: Create a new product
+      tags: *a2
+  /products/{sku}:
+    get:
+      description: Retrieve a single product by its SKU (Stock Keeping Unit)
+      operationId: ProductsController_getProductBySku
+      parameters:
+        - name: sku
+          required: true
+          in: path
+          description: Product SKU (Stock Keeping Unit)
+          schema:
+            example: 120P90
+            type: string
+      responses:
+        "200":
+          description: Product retrieved successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  sku: 120P90
+                  name: Google Home
+                  price: 49.99
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Product not found
+                  error: Not Found
+      summary: Get product by SKU
+      tags: *a2
+    put:
+      description: Update an existing product by SKU. Only provided fields will be updated.
+      operationId: ProductsController_updateProduct
+      parameters:
+        - name: sku
+          required: true
+          in: path
+          description: Product SKU (Stock Keeping Unit)
+          schema:
+            example: 120P90
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProductDto"
+      responses:
+        "200":
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  sku: 120P90
+                  name: Google Home Mini
+                  price: 39.99
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Product not found
+                  error: Not Found
+      summary: Update a product
+      tags: *a2
+    delete:
+      description: Delete a product by its SKU
+      operationId: ProductsController_deleteProduct
+      parameters:
+        - name: sku
+          required: true
+          in: path
+          description: Product SKU (Stock Keeping Unit)
+          schema:
+            example: 120P90
+            type: string
+      responses:
+        "204":
+          description: Product deleted successfully
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Product not found
+                  error: Not Found
+      summary: Delete a product
+      tags: *a2
+  /promotions:
+    post:
+      description: "Create a new promotion. Supports three types: BUY_X_GET_Y (e.g.,
+        buy 3 get 2), FREE_ITEM (e.g., buy MacBook get free Raspberry Pi), and
+        DISCOUNT (e.g., 10% off when buying more than 3)"
+      operationId: PromotionsController_createPromotion
+      parameters: []
+      requestBody:
+        required: true
+        description: Promotion data. Different fields are required based on the
+          promotion type.
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePromotionDto"
+            examples:
+              buyXGetY:
+                summary: BUY_X_GET_Y Example
+                description: Example for Buy X Get Y promotion (buy 3, pay for 2)
+                value:
+                  type: BUY_X_GET_Y
+                  name: Buy 3 Google Homes for the price of 2
+                  description: Buy 3 Google Homes and pay for only 2
+                  buyQuantity: 3
+                  getQuantity: 2
+                  targetSku: 120P90
+                  active: true
+              freeItem:
+                summary: FREE_ITEM Example
+                description: Example for Free Item promotion (buy MacBook, get free Raspberry
+                  Pi)
+                value:
+                  type: FREE_ITEM
+                  name: Free Raspberry Pi with MacBook Pro
+                  description: Each sale of a MacBook Pro comes with a free Raspberry Pi
+                  triggerSku: 43N23P
+                  freeSku: "344222"
+                  targetSku: 43N23P
+                  active: true
+              discount:
+                summary: DISCOUNT Example
+                description: Example for Percentage Discount promotion (10% off when buying more
+                  than 3)
+                value:
+                  type: DISCOUNT
+                  name: 10% discount on Alexa Speakers
+                  description: Buying more than 3 Alexa Speakers will have a 10% discount on all
+                    Alexa speakers
+                  minQuantity: 3
+                  discountPercentage: 10
+                  targetSku: A304SD
+                  active: true
+      responses:
+        "201":
+          description: Promotion created successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  type: BUY_X_GET_Y
+                  name: Buy 3 Google Homes for the price of 2
+                  description: Buy 3 Google Homes and pay for only 2
+                  buyQuantity: 3
+                  getQuantity: 2
+                  targetSku: 120P90
+                  active: true
+                  createdAt: 2024-01-15T10:30:00.000Z
+        "400":
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 400
+                  message:
+                    - type must be a valid enum value
+                    - targetSku should not be empty
+                  error: Bad Request
+      summary: Create a new promotion
+      tags: &a3
+        - promotions
+    get:
+      description: Retrieve a paginated list of all promotions
+      operationId: PromotionsController_getPromotions
+      parameters:
+        - name: page
+          required: false
+          in: query
+          description: Page number for pagination
+          schema:
+            minimum: 1
+            default: 1
+            example: 1
+            type: number
+        - name: pageSize
+          required: false
+          in: query
+          description: Number of items per page
+          schema:
+            minimum: 1
+            default: 10
+            example: 10
+            type: number
+      responses:
+        "200":
+          description: List of promotions retrieved successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  data:
+                    - id: 550e8400-e29b-41d4-a716-446655440000
+                      type: BUY_X_GET_Y
+                      name: Buy 3 Google Homes for the price of 2
+                      description: Buy 3 Google Homes and pay for only 2
+                      buyQuantity: 3
+                      getQuantity: 2
+                      targetSku: 120P90
+                      active: true
+                      createdAt: 2024-01-15T10:30:00.000Z
+                    - id: 550e8400-e29b-41d4-a716-446655440001
+                      type: FREE_ITEM
+                      name: Free Raspberry Pi with MacBook Pro
+                      description: Each sale of a MacBook Pro comes with a free Raspberry Pi
+                      triggerSku: 43N23P
+                      freeSku: "344222"
+                      targetSku: 43N23P
+                      active: true
+                      createdAt: 2024-01-15T10:35:00.000Z
+                  metadata:
+                    page: 1
+                    hasNextPage: false
+                    total: 2
+                    hasPreviousPage: false
+      summary: Get all promotions
+      tags: *a3
+  /promotions/{id}:
+    get:
+      description: Retrieve a single promotion by its unique identifier
+      operationId: PromotionsController_getPromotionById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Promotion unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      responses:
+        "200":
+          description: Promotion retrieved successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  type: BUY_X_GET_Y
+                  name: Buy 3 Google Homes for the price of 2
+                  description: Buy 3 Google Homes and pay for only 2
+                  buyQuantity: 3
+                  getQuantity: 2
+                  targetSku: 120P90
+                  active: true
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-15T10:30:00.000Z
+        "404":
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Promotion not found
+                  error: Not Found
+      summary: Get promotion by ID
+      tags: *a3
+    put:
+      description: Update an existing promotion by ID. Only provided fields will be updated.
+      operationId: PromotionsController_updatePromotion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Promotion unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePromotionDto"
+      responses:
+        "200":
+          description: Promotion updated successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  type: BUY_X_GET_Y
+                  name: Buy 3 Google Homes for the price of 2 (Updated)
+                  description: Buy 3 Google Homes and pay for only 2
+                  buyQuantity: 3
+                  getQuantity: 2
+                  targetSku: 120P90
+                  active: true
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-16T14:20:00.000Z
+        "404":
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Promotion not found
+                  error: Not Found
+      summary: Update a promotion
+      tags: *a3
+    delete:
+      description: Delete a promotion by its unique identifier
+      operationId: PromotionsController_deletePromotion
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Promotion unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      responses:
+        "200":
+          description: Promotion deleted successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+        "404":
+          description: Promotion not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Promotion not found
+                  error: Not Found
+      summary: Delete a promotion
+      tags: *a3
+  /cart:
+    post:
+      description: Create a new empty shopping cart. Returns a cart ID that can be
+        used for subsequent operations.
+      operationId: CartController_createCart
+      parameters: []
+      responses:
+        "201":
+          description: Cart created successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items: []
+                  subtotal: 0
+                  discounts: 0
+                  freeItems: []
+                  total: 0
+                  createdAt: 2024-01-15T10:30:00.000Z
+      summary: Create a new cart
+      tags: &a4
+        - cart
+  /cart/{cartId}:
+    get:
+      description: Retrieve a cart with all its items, subtotal, discounts, free
+        items, and total. Prices are returned in dollars.
+      operationId: CartController_getCart
+      parameters:
+        - name: cartId
+          required: true
+          in: path
+          description: Cart unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      responses:
+        "200":
+          description: Cart retrieved successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items:
+                    - sku: 120P90
+                      name: Google Home
+                      price: 49.99
+                      quantity: 3
+                  subtotal: 149.97
+                  discounts: 49.99
+                  freeItems: []
+                  total: 99.98
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-15T10:35:00.000Z
+        "404":
+          description: Cart not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart not found
+                  error: Not Found
+      summary: Get cart by ID
+      tags: *a4
+    delete:
+      description: Delete a cart and all its items.
+      operationId: CartController_deleteCart
+      parameters:
+        - name: cartId
+          required: true
+          in: path
+          description: Cart unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      responses:
+        "200":
+          description: Cart deleted successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  success: true
+        "404":
+          description: Cart not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart not found
+                  error: Not Found
+      summary: Delete cart
+      tags: *a4
+  /cart/{cartId}/items:
+    post:
+      description: Add a product to the cart. If the product already exists, the
+        quantity will be increased.
+      operationId: CartController_addItemToCart
+      parameters:
+        - name: cartId
+          required: true
+          in: path
+          description: Cart unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddItemToCartDto"
+      responses:
+        "200":
+          description: Item added to cart successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items:
+                    - sku: 120P90
+                      name: Google Home
+                      price: 49.99
+                      quantity: 2
+                  subtotal: 99.98
+                  discounts: 0
+                  freeItems: []
+                  total: 99.98
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-15T10:35:00.000Z
+        "404":
+          description: Cart or product not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart or product not found
+                  error: Not Found
+      summary: Add item to cart
+      tags: *a4
+    put:
+      description: Update the quantity of an existing item in the cart.
+      operationId: CartController_updateCartItem
+      parameters:
+        - name: cartId
+          required: true
+          in: path
+          description: Cart unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCartItemDto"
+      responses:
+        "200":
+          description: Cart item updated successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items:
+                    - sku: 120P90
+                      name: Google Home
+                      price: 49.99
+                      quantity: 5
+                  subtotal: 249.95
+                  discounts: 0
+                  freeItems: []
+                  total: 249.95
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-15T10:40:00.000Z
+        "404":
+          description: Cart or item not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart or item not found
+                  error: Not Found
+      summary: Update cart item quantity
+      tags: *a4
+  /cart/{cartId}/items/{sku}:
+    delete:
+      description: Remove a specific item from the cart by SKU.
+      operationId: CartController_removeItemFromCart
+      parameters:
+        - name: cartId
+          required: true
+          in: path
+          description: Cart unique identifier (UUID)
+          schema:
+            example: 550e8400-e29b-41d4-a716-446655440000
+            type: string
+        - name: sku
+          required: true
+          in: path
+          description: Product SKU to remove from cart
+          schema:
+            example: 120P90
+            type: string
+      responses:
+        "200":
+          description: Item removed from cart successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items: []
+                  subtotal: 0
+                  discounts: 0
+                  freeItems: []
+                  total: 0
+                  createdAt: 2024-01-15T10:30:00.000Z
+                  updatedAt: 2024-01-15T10:45:00.000Z
+        "404":
+          description: Cart or item not found
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart or item not found
+                  error: Not Found
+      summary: Remove item from cart
+      tags: *a4
+  /checkout:
+    post:
+      description: Process a checkout from a cart by cartId. Fetches all items from
+        the cart and applies all active promotions automatically (BUY_X_GET_Y,
+        FREE_ITEM, DISCOUNT). Returns detailed breakdown with original prices,
+        discounts applied, and promotions used. Prices are returned in dollars.
+      operationId: CheckoutController_createCheckout
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCheckoutDto"
+      responses:
+        "201":
+          description: Checkout processed successfully
+          content:
+            application/json:
+              schema:
+                example:
+                  id: 550e8400-e29b-41d4-a716-446655440000
+                  items:
+                    - sku: 120P90
+                      name: Google Home
+                      price: 49.99
+                      quantity: 3
+                      originalPrice: 149.97
+                      discountApplied: 49.99
+                      promotionApplied: Buy 3 Google Homes for the price of 2
+                  freeItems: []
+                  subtotal: 149.97
+                  discounts: 49.99
+                  total: 99.98
+                  promotionsApplied:
+                    - id: 550e8400-e29b-41d4-a716-446655440001
+                      type: BUY_X_GET_Y
+                      name: Buy 3 Google Homes for the price of 2
+                      description: Buy 3 Google Homes and pay for only 2
+                      buyQuantity: 3
+                      getQuantity: 2
+                      targetSku: 120P90
+                      active: true
+                  createdAt: 2024-01-15T10:30:00.000Z
+        "400":
+          description: Invalid input data
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 400
+                  message:
+                    - cartId should not be empty
+                  error: Bad Request
+        "404":
+          description: Cart not found or cart is empty
+          content:
+            application/json:
+              schema:
+                example:
+                  statusCode: 404
+                  message: Cart with id 550e8400-e29b-41d4-a716-446655440000 not found
+                  error: Not Found
+      summary: Create checkout from cart
+      tags:
+        - checkout
+info:
+  title: Lighthouse Backend Challenge API Documentation
+  description: Complete API documentation for the Lighthouse checkout system. This
+    API provides endpoints for managing products, shopping carts, promotions,
+    and processing checkouts with automatic discount application.
+  version: "1.0"
+  contact: {}
+tags: []
+servers:
+  - url: /v1
+    description: Development Server
+components:
+  securitySchemes:
+    access-token:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    CreateProductDto:
+      type: object
+      properties:
+        sku:
+          type: string
+          example: 120P90
+          description: Product SKU (Stock Keeping Unit) - must contain only uppercase
+            letters and numbers
+        name:
+          type: string
+          example: Google Home
+          description: Product name
+        price:
+          type: number
+          example: 49.99
+          description: Product price in dollars (will be converted to cents for storage)
+          minimum: 0.01
+      required:
+        - sku
+        - name
+        - price
+    UpdateProductDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Google Home Mini
+          description: Product name
+        price:
+          type: number
+          example: 39.99
+          description: Product price in dollars (will be converted to cents for storage)
+          minimum: 0.01
+    CreatePromotionDto:
+      type: object
+      properties:
+        type:
+          type: string
+          example: BUY_X_GET_Y
+          description: Type of promotion
+          enum:
+            - BUY_X_GET_Y
+            - FREE_ITEM
+            - DISCOUNT
+        name:
+          type: string
+          example: Buy 3 Google Homes for the price of 2
+          description: Promotion name
+        description:
+          type: string
+          example: Buy 3 Google Homes and pay for only 2
+          description: Promotion description
+        buyQuantity:
+          type: number
+          example: 3
+          description: Quantity to buy (required for BUY_X_GET_Y type)
+          minimum: 1
+        getQuantity:
+          type: number
+          example: 2
+          description: Quantity to get/pay for (required for BUY_X_GET_Y type)
+          minimum: 1
+        triggerSku:
+          type: string
+          example: 43N23P
+          description: SKU that triggers the free item (required for FREE_ITEM type)
+        freeSku:
+          type: string
+          example: "234234"
+          description: SKU of the free item (required for FREE_ITEM type)
+        minQuantity:
+          type: number
+          example: 3
+          description: Minimum quantity to trigger discount (required for DISCOUNT type)
+          minimum: 1
+        discountPercentage:
+          type: number
+          example: 10
+          description: Discount percentage (required for DISCOUNT type, 0-100)
+          minimum: 0
+          maximum: 100
+        targetSku:
+          type: string
+          example: 120P90
+          description: Target product SKU for the promotion
+        active:
+          type: boolean
+          example: true
+          description: Whether the promotion is active
+          default: true
+      required:
+        - type
+        - name
+        - description
+        - targetSku
+    UpdatePromotionDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Buy 3 Google Homes for the price of 2
+          description: Promotion name
+        description:
+          type: string
+          example: Buy 3 Google Homes and pay for only 2
+          description: Promotion description
+        buyQuantity:
+          type: number
+          example: 3
+          description: Quantity to buy
+          minimum: 1
+        getQuantity:
+          type: number
+          example: 2
+          description: Quantity to get/pay for
+          minimum: 1
+        triggerSku:
+          type: string
+          example: 43N23P
+          description: SKU that triggers the free item
+        freeSku:
+          type: string
+          example: "234234"
+          description: SKU of the free item
+        minQuantity:
+          type: number
+          example: 3
+          description: Minimum quantity to trigger discount
+          minimum: 1
+        discountPercentage:
+          type: number
+          example: 10
+          description: Discount percentage (0-100)
+          minimum: 0
+          maximum: 100
+        targetSku:
+          type: string
+          example: 120P90
+          description: Target product SKU for the promotion
+        active:
+          type: boolean
+          example: true
+          description: Whether the promotion is active
+    AddItemToCartDto:
+      type: object
+      properties:
+        sku:
+          type: string
+          example: 120P90
+          description: Product SKU (Stock Keeping Unit) - must contain only uppercase
+            letters and numbers
+        quantity:
+          type: number
+          example: 2
+          description: Quantity of items to add to cart
+          minimum: 1
+      required:
+        - sku
+        - quantity
+    UpdateCartItemDto:
+      type: object
+      properties:
+        sku:
+          type: string
+          example: 120P90
+          description: Product SKU (Stock Keeping Unit) - must contain only uppercase
+            letters and numbers
+        quantity:
+          type: number
+          example: 3
+          description: New quantity for the cart item
+          minimum: 1
+      required:
+        - sku
+        - quantity
+    CreateCheckoutDto:
+      type: object
+      properties:
+        cartId:
+          type: string
+          example: 550e8400-e29b-41d4-a716-446655440000
+          description: Cart ID to checkout from. All items in the cart will be processed
+            with promotions applied.
+      required:
+        - cartId

@@ -1,0 +1,71 @@
+---
+id: products-controller-update-product
+title: "Update a product"
+description: "Update an existing product by SKU. Only provided fields will be updated."
+sidebar_label: "Update a product"
+hide_title: true
+hide_table_of_contents: true
+api: eJytVdtuGzcQ/RVinhxgI8upX7xviZ20aXoxYgt9MISCIkdaRlySIYeyhcX+ezHcVbXwJUiD6kXLy8ycMzNn2IHGpKIJZLyDGhZBS0IhncAHk8i4jQjR66xIrPbi5tNiJv50ds+bO6NRi7VBq5O4N9aKFYpc7PUMKvABo2S3HzXUcD14SZfeUfTWYvx7uDseQAVBRtkiYUxQ33XgZItQQ9pmqCDi12wiaqgpZqzAMNggqYHqEYPRH2MVJzfk1VZ8QgzMZOEMvYIKkmqwlVB3gA+yDZbDnL2ZX1/MoQLahxKWonEb6PvlEBwTvfN6z0aPsSjvCB3xkQzBGlVYn35JjKebRBtd+9UXHAhHzhEZTHw68O0eAagmGH/2fmNR/OJbFL8bZ17kXlz1HMCoqU+X2xXGqc+fLmYXFy+5KebCOKG9tTImcXIos/Juh5FQC/JCoaMk1j6KRD7KDXKOW+NMm1uo57P5Wd9XQIYKicW06lfkoe/5OGIK3qUhFW/mc/57HtXYYiJlpTCldbZ2D/+hCv9y70pvTUo/dtwzaR4TWbLVD4DP5+cvY3SexNpnp38UGEnK6dJrhPp8fl5BiynJDb4QAmP0EWr4w5P4UPb6ESXJDasJRhEnWLIvajxrMuRBdtRADaeHK6dd2uaeZYJxdxBjjpbv7M6e9NwV7tD60KIjcVMsgDWTUOVoaH/D9IaqylKv1+S3eGTOlFYoY2nL4eODj60kqOHXv26PgmyIAjAlTtznoyLfH7P2nfXj6bH2RRZjT/5mNg01PicU76TaotPispHWotugeHv9UVx5lZlhKd2TFFx6RkDDVT29WlRBDYpJBNWg2vpMIu0TYTsTt41JxXQcqkmg08Gbg6pa6eRmMolTJVLjQxlpSkZeh+hbzwFTJaTTvOZclxtjOJ7R1AiZybeSjBLaJOWzIzHpSp7bXPOB19lsPvavVNy/nP3gE7XSTdJ9eDIO8B6npzsq4P98Xsa2IHyg02ClcTzwSpt2Y0tPur6CmrW+rKDxifio61Yy4SLavuftrxnjHuq7ZQU7GY1ccV/cdaBN4m8N9VrahN+gdvJ5fBZeie94gp5FP25Kx/NsJ23mFVSwxf34EPbLvoIGpcZY4A0nlwOI17dsf7R8Mm366mDxVikM9M2700FxvWAhrsb3ry1jCaK854dZ3g8gfclJEXrZ68BKt8nD0Bpc8u8fhJ3q9g==
+sidebar_class_name: "put api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update a product"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/products/{sku}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update an existing product by SKU. Only provided fields will be updated.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"sku","required":true,"in":"path","description":"Product SKU (Stock Keeping Unit)","schema":{"example":"120P90","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","example":"Google Home Mini","description":"Product name"},"price":{"type":"number","example":39.99,"description":"Product price in dollars (will be converted to cents for storage)","minimum":0.01}},"title":"UpdateProductDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Product updated successfully","content":{"application/json":{"schema":{"example":{"sku":"120P90","name":"Google Home Mini","price":39.99}}}}},"404":{"description":"Product not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Product not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

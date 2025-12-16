@@ -1,0 +1,71 @@
+---
+id: products-controller-create-product
+title: "Create a new product"
+description: "Create a new product with SKU, name, and price. Price will be converted from dollars to cents for storage."
+sidebar_label: "Create a new product"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VUtv3DYQ/iuDOSWAvJaDXKxbvO7DTYEasY0eDKPgUmOJWYpkyOE6i4X+ezGU1t7aToC0QPeweg05M9+Ds8OWko4msPEOG1xGUkygwNEDhOjbrBkeDPdw9fGmAqcGqkC5FkI0mhZwKRd4MNbCikB7t6HI1MJ99AO03loVE7AHTY4T3PsIiX1UHS2wQh8oKkl80WKDl1O2tPSOo7eW4l+6VDN/wAqDimogppiwub2rMNKXTInPfLvFZlceTaQWG46ZKtTeMTmWTyoEa3RJdvw5Sas7TLqnQckdbwNhg371maY8UUpjQ6nErfNBUOJoXIcV0lc1BCuvTt7Vl6c1Vs+wnOsW5ODNFXu9ho9EwbgObpzht3AEQ04sqLEyDryzW8ghUNQqEVhi6bSg7fKwkq7HCoWC75fzi/edJfjVD/TNmsouo3Rq9OF2U6LD7d6fLk5Pv7VNWQ7GPVL95qUUXmP/LVY4GGeGPGBTL+qTcawO6LstmM+97ou8q5ANlw6Xh7o4Z4/jOG2QgndpYu1dfSKX1+uehNVCylpTSvfZ2i3+gGAe0ZnV8SSBiZ5nHMwoFyjHqdb3df2yvAu3Uda0YFzIDK1i9W+LYsU5LX0rWeu6woFSUh0JtCLHH9Xd3MK0bkXQFfwicK8c1EINxegjNnimWvg02bKwIr2y6sSwOJ8nSeIH4t6L7YNPk7W5xwaPH2MqTBQ3k9V3mKOVr5uTF4o+pw1ZHwZyDFdlBY53sljnaHh7JfBMilCF6yP2a3pCTshakYpF9NPNzz4OirHB3/68xmrvjJ45oHQjwH96Onh++g9SqNC4e1/sNyv7d9P13PucCM6UXpNrYdkra8l1BB8uL+Dc6yy9FhG8AGPppRaeQtvD0OI+7gkOMuie9NpnhrRNTMMCrnuTytIQ/ca0lIBcG7zZu3dQTnVyfu1ZqiD1PpQjTasozyH6wUvCtJ8TXlAvEXO6NA0UldkPio2G1iTts2M40LfMB2F/6utkUc9OUFqcIDyIcAZVmJyRfm14PYdo9+Sn/3fYzTJi+srHwSrj5Pgtst7N4v+nQXrxRXOLu91KJbqJdhzl9ZdMcTtNv42KRq1ENrd3Y4U9qZZiccuatkUMpdGja8ks4TZLBS8OkbHar/igNQX+buyhdS//uBKDrObxO5TjBqN6wKr8N1iGfFFDmc/ybodWuS6XwwinPeX3N3fT9N8=
+sidebar_class_name: "post api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create a new product"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/products"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Create a new product with SKU, name, and price. Price will be converted from dollars to cents for storage.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sku":{"type":"string","example":"120P90","description":"Product SKU (Stock Keeping Unit) - must contain only uppercase letters and numbers"},"name":{"type":"string","example":"Google Home","description":"Product name"},"price":{"type":"number","example":49.99,"description":"Product price in dollars (will be converted to cents for storage)","minimum":0.01}},"required":["sku","name","price"],"title":"CreateProductDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"201":{"description":"Product created successfully","content":{"application/json":{"schema":{"example":{"sku":"120P90","name":"Google Home","price":49.99}}}}},"400":{"description":"Invalid input data","content":{"application/json":{"schema":{"example":{"statusCode":400,"message":["SKU must contain only uppercase letters and numbers","price must be greater than 0"],"error":"Bad Request"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

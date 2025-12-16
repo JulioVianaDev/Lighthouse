@@ -1,0 +1,71 @@
+---
+id: cart-controller-delete-cart
+title: "Delete cart"
+description: "Delete a cart and all its items."
+sidebar_label: "Delete cart"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVNtu3DYQ/RVinhKAa8uB7LZ6S7wO4CAIisZGH4xFMSZnV4wlkiaH2ywE/XswkgpvYveC6kUSOddzzswAlrJJLrILHhpYU0dMCpXBxAq9Vdh1ynFWjqnPJ6AhREoo5tcWGrjExJfBcwpdR+kPO/nLIWiImLAnppShuRvAY0/QgES+tqAh0WNxiSw0nAppcFJARG5B/1CVxFPFu8dCylny7LaOknp1e3u9fg0asmmpR2gGoK/Yx07SnJ9X9HNdVSt688v9qj6z9Qp/OrtY1fXFxfl5XVdVVYEGPkSxzpyc38E4bqSuHIPPlCXgm6qS1wv1zK1alYsxlPO2dN0BNJjgmTyLE8bYOTNhdfoli+fwUqkDLCFmIEZ5NNRV/TeJfWC1DcXb/5uNkUu+DJagqataQ085445eik8phQQNfAqs3k9n41If405oneiEjQThNogiZlwm+rmFBk7F4nSYaR+FLUr7vzRRUicm+7NnnK9pT12IPXlWnycPEHIymZIcHz5LZzNFOIG34vBAT01LN/eEiRLo5eN9SD0yNPDh95sn5lvmCNKQ89sg7ux4EtBHt2u5DSWTeofmgbxVly12Hfkdqbe/Xqt1MEXKmyB/rtkgePNsao9N1TYkxS2powymJfMQCqt8yEz9ibppXZ5cYwp7Zykr8jYG5zlP/j163Dm/k3tbDGetchtilCOBOmu56YMkzHqa5JiCADVZLOmy+tNxq7Bw6JGdUdZlE4pndaQmGXohbO7r7KRadIdGdCfQxZC5xwn8ZciXPWLmRfAdMsOTaP/LulloYvrKp7FD52HUs2yGRWGLBjU0y2rZaGhDZrkZhnvMdJu6cZTjx0LpAM3dRsMek8N7YfpuAOuyfFtotthl+oeKX/22bK3X6t+20ouVL4foZVfssSvyBxoe6PC0G8fNqKEltJSm8ubLt8ZQ5CO3ZxM/Hs/h+urj1c0VjOM3p3QFUg==
+sidebar_class_name: "delete api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete cart"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/cart/{cartId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Delete a cart and all its items.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"cartId","required":true,"in":"path","description":"Cart unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Cart deleted successfully","content":{"application/json":{"schema":{"example":{"success":true}}}}},"404":{"description":"Cart not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

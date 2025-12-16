@@ -1,0 +1,71 @@
+---
+id: app-controller-ping
+title: "Health check"
+description: "Returns the health status of the API"
+sidebar_label: "Health check"
+hide_title: true
+hide_table_of_contents: true
+api: eJyNU8tu3DAM/BWBZzWPHn1Lkz5S9BA0KXoIFgVXZixlbUkV6W0Whv+9oOwim+RSX6wHqeEMhxO0xK6ELCFFaOA7yVgiG/FkPGEv3rCgjGzSQz28uLkGCylTQU25bqGBi5wvU5SS+p7KrxxiBxYyFhxIqDA09xsLhTinyMTQTPD+7Ex/L7Evbq5N4BX2ABZcikJRNBJz7oOrkKePrOETsPM0oK7kkAkaSNtHcqLYRQuUsIAtBI7iWMpSIz3hkPuauoN5+SwIdlqzYsLGwkDik9LsqL6N4qGB05UmU9kvHCcYS683+3Owr6hd0Z76lAeKYm5rBswbTXZjCXK4VSZLsegcMb+TtKNnklrhlrBQAbsuPqUyoEADX3/egf3HzItkUA4hPqTKOEjl9y10XnwamcwHdDuKrbn02PcUu9pTc5XcqOVVid/Uf5lUJ1lC2+NQ85BKNcYRgvPkdmkUwwcWGk7MnQ9cU3NJ+9ASG4ptTiEK1/wBI3Yhdnrfjk7YGvYpq8TGYdF9LmlICsjWYGx1r0LViBWOzZ8g3uAoaUAJzrSBXRqjmCP3nIAFbdjC6/zkbPUZOvWZSpcTy4BV/IhV+i/LIFSc19JMzy793+FZeyX0JKe5xxBhtot3ptVd91DdtbHgE4vup2mLTD9KP896/Hukcljmao8l4FabfL+ZLXjClkq1444OOlXOUVbj7rEfFffNKM3HJv/88Q7m+S9DHGz+
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Health check"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/ping"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns the health status of the API
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"API is healthy","content":{"application/json":{"schema":{"type":"object","properties":{"status":{"type":"string","example":"ok"}}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

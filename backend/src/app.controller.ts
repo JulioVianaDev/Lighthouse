@@ -1,0 +1,49 @@
+import { Controller, Get } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { AppService } from './app.service';
+
+@ApiTags('app')
+@Controller()
+export class AppController {
+  constructor(
+    private readonly appService: AppService,
+  ) {}
+
+  @Get()
+  @ApiOperation({
+    summary: 'Get hello message',
+    description: 'Returns a hello message from the API',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Hello message',
+    schema: {
+      example: 'Hello World!',
+    },
+  })
+  getHello(): string {
+    return this.appService.getHello();
+  }
+
+  @Get('ping')
+  @ApiOperation({
+    summary: 'Health check',
+    description: 'Returns the health status of the API',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'API is healthy',
+    schema: {
+      type: 'object',
+      properties: {
+        status: {
+          type: 'string',
+          example: 'ok',
+        },
+      },
+    },
+  })
+  ping(): { status: string } {
+    return { status: 'ok' };
+  }
+}

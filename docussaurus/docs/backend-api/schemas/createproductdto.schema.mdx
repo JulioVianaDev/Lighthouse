@@ -1,0 +1,33 @@
+---
+id: createproductdto
+title: "CreateProductDto"
+description: ""
+sidebar_label: "CreateProductDto"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"sku":"120P90","name":"Google Home","price":49.99}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"CreateProductDto"}
+>
+</Heading>
+
+
+
+
+
+<Schema
+  schema={{"type":"object","properties":{"sku":{"type":"string","example":"120P90","description":"Product SKU (Stock Keeping Unit) - must contain only uppercase letters and numbers"},"name":{"type":"string","example":"Google Home","description":"Product name"},"price":{"type":"number","example":49.99,"description":"Product price in dollars (will be converted to cents for storage)","minimum":0.01}},"required":["sku","name","price"],"title":"CreateProductDto"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

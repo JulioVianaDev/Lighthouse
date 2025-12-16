@@ -1,0 +1,33 @@
+---
+id: updateproductdto
+title: "UpdateProductDto"
+description: ""
+sidebar_label: "UpdateProductDto"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"name":"Google Home Mini","price":39.99}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"UpdateProductDto"}
+>
+</Heading>
+
+
+
+
+
+<Schema
+  schema={{"type":"object","properties":{"name":{"type":"string","example":"Google Home Mini","description":"Product name"},"price":{"type":"number","example":39.99,"description":"Product price in dollars (will be converted to cents for storage)","minimum":0.01}},"title":"UpdateProductDto"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

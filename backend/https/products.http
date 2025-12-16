@@ -1,0 +1,43 @@
+### Products API
+
+@baseUrl = http://localhost:3000/v1
+@contentType = application/json
+
+### Get all products
+GET {{baseUrl}}/products
+Content-Type: {{contentType}}
+
+### Get all products with pagination
+GET {{baseUrl}}/products?page=1&pageSize=10
+Content-Type: {{contentType}}
+
+### Search products
+GET {{baseUrl}}/products?search=Google
+Content-Type: {{contentType}}
+
+### Get product by SKU
+GET {{baseUrl}}/products/120P90
+Content-Type: {{contentType}}
+
+### Create product
+POST {{baseUrl}}/products
+Content-Type: {{contentType}}
+
+{
+  "sku": "TEST001",
+  "name": "Test Product",
+  "price": 99.99
+}
+
+### Update product
+PUT {{baseUrl}}/products/120P90
+Content-Type: {{contentType}}
+
+{
+  "name": "Google Home Updated",
+  "price": 59.99
+}
+
+### Delete product
+DELETE {{baseUrl}}/products/TEST001
+Content-Type: {{contentType}}

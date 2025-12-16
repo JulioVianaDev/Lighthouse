@@ -1,0 +1,71 @@
+---
+id: promotions-controller-update-promotion
+title: "Update a promotion"
+description: "Update an existing promotion by ID. Only provided fields will be updated."
+sidebar_label: "Update a promotion"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1V21v2zYQ/isEPyWAnNC2kq361iRtl710WWOj64ogoKWzxEYiFfLoRjD034eTZFu2WzctNn+xxJd7ee7uudOSJ+Biq0pURvOIT8tEIjCpGTwph0qnrLSmMLTNZhW7vjphf+q8otWFSiBhcwV54thnledsBsw3ApITHnBTgpV08TrhEb9ZiXGXRqM1eQ72vj293uIBL6WVBSBYx6OPS65lATziKuEBt/DolYWER2g9BFyRwaXEjAc7XqwFMq/VowemEtCo5gosO5pOr6+OecBdnEEhebTk8CSLMic9Z2cCfg6FGMDoxWwQDpNwIH8ang/C8Pz87CwMhRCCBxyrkk47tEqnvK7vWuPA4YVJKhK5a2tsNIJG2pJlmau4Aeb0kyN7lz1bOtFm9gliJDwswYgKHO22cCx3DAh6Hlz4io3ZG2PSHNgvpgDH5sYyzICVVsXAzJyNDgDWaKh39r9TodQJK2XVKDaULIcU9tfrgM989ZeXGhVWPb3aFzOwfb3jXYmrWwwNm/mKB7xQWhW+4NGwDngK+Cy5o0NyU8DTzrFd+WhVmoK9ffCH4QrHb0fjmz08bn+bMswksk6OayI2twBMIRSEDL18U/xoHI7G4RfFm/m+zELpH0P7j9Z39thDpzOdJcrFxmvchWi1fgM2Bo0yhYM6h2JX6VUngJVrCexIDIZCHPd1iYAX8qnTKwQFR9oU8JvgDUfi5oXYA2/S3CbGS3yMjLDclNSKueqAyxjVou/TzJgcpO7raNlgW/77DDCDHYFMOdYJrMkDhY2J023CvELD65oOWHCl0a6liZEQ9PdVUmw5mjkfx+Dc3Oc51cuzOWrtzZKI+XtZ82L64f7v+zevJvcfeLAi+GfRFjtq3U+O92L0XBbaopfxDi2MtjJlkw6rwHZUboFseIlUbmIUDsRwMDybDEU0FpEQJ0KIf3jAO5C3j51PhmE02hyr2+CFIjwUL22QzY3XyQ8GyaFE7y5NAjwKRRjwApxryu8rSsBaY3nE3xpkr5u1urMUZUqNma/z1PE7koeZoUwofdOzqCdH/HRz6HSpkpp6LtjFqrV7m9OhxXAvmFewgNyUBWhkt80NTi3WQeytwuqWfGwTXTYJPEDzABv3m9IDaRs6aR9eG1tIisSv7yebTMwQy6a6CL13mwb+agPd96Tn/5eUvd6yaSDrfrAh/S06H3+ZcYlWv5nlNU1Xc9NwWcc8v6s0w8x4B+xCxg+gE3aZyTwHnQJ7eXPNrkzsKWSym+S2sbg0BCm2R5P+0TWSPQ1xBvGD8chc5RCKEzbJlGuudnOnY6CT0iiNbSQKqWXaTavE0i5gLjNlSUuxtPS+ycagDYM1lDzNiU4djbGYMenRFBJVvG5lrFdrNNpSErd+DU9EV5UypqqkdCqNw0LqXv6sxupew9gbsdaV/Z8O4V2qIzzhaZlL1XSqpvSWXZ1uFXPAI5VQSWfGIe0tlzPpYGrzuqblRw+24tHHu4AvpFVyRrnxcUmZRs8Jj+Yyd7stru/c0btuND5mzxrTv+hAtyg19a2FzD298YA/QNV+LdR3dcAzkAnYxr5247K1YjCh65uLe0RaB6sbL+MYSjx4ts9/N1Oil1n3EVA0jMut/ExfL/Jza6MpW6jpK4HWljyXOvUtH7ci6fcvcAad3A==
+sidebar_class_name: "put api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update a promotion"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/promotions/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update an existing promotion by ID. Only provided fields will be updated.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"id","required":true,"in":"path","description":"Promotion unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","example":"Buy 3 Google Homes for the price of 2","description":"Promotion name"},"description":{"type":"string","example":"Buy 3 Google Homes and pay for only 2","description":"Promotion description"},"buyQuantity":{"type":"number","example":3,"description":"Quantity to buy","minimum":1},"getQuantity":{"type":"number","example":2,"description":"Quantity to get/pay for","minimum":1},"triggerSku":{"type":"string","example":"43N23P","description":"SKU that triggers the free item"},"freeSku":{"type":"string","example":"234234","description":"SKU of the free item"},"minQuantity":{"type":"number","example":3,"description":"Minimum quantity to trigger discount","minimum":1},"discountPercentage":{"type":"number","example":10,"description":"Discount percentage (0-100)","minimum":0,"maximum":100},"targetSku":{"type":"string","example":"120P90","description":"Target product SKU for the promotion"},"active":{"type":"boolean","example":true,"description":"Whether the promotion is active"}},"title":"UpdatePromotionDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Promotion updated successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","type":"BUY_X_GET_Y","name":"Buy 3 Google Homes for the price of 2 (Updated)","description":"Buy 3 Google Homes and pay for only 2","buyQuantity":3,"getQuantity":2,"targetSku":"120P90","active":true,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-16T14:20:00.000Z"}}}}},"404":{"description":"Promotion not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Promotion not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

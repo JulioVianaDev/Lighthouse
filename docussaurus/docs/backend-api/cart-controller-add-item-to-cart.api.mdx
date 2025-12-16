@@ -1,0 +1,71 @@
+---
+id: cart-controller-add-item-to-cart
+title: "Add item to cart"
+description: "Add a product to the cart. If the product already exists, the quantity will be increased."
+sidebar_label: "Add item to cart"
+hide_title: true
+hide_table_of_contents: true
+api: eJy1VtFu4zYQ/BVinxJAdmTXSc96yyW91r2iTS8JCjQIClpcWzxLpEIunRiC/r1YSo6VpL1rC9QvtsmldndmdqgGFPrc6Zq0NZDBuVJCitpZFXISZAUVKHLpaCwWq/hnvydLh1LtBD5pTz6Jew9BGtK0E4+6LMUShTa5Q+lRjSEBW6OTnGehIIML6ejCGnK2LNH9IZVaEFY3ltchgVo6WSGh85DdNWBkhZABV7JQkIDDh6AdKsjIBUxAc/G1pAKSVx3x80Qw+iGg0AoN6ZVGJ45ubxeXx5CAzwusJGQN4JOs6pLTnJ6m+G6WpiOczpej2UTNRvLbydloNjs7Oz2dzdI0TSEB2tUc7clps4a2ve/qQk/vrdrxI1+XmVtDaIi3ZF2XOo94nHz2XGozqKV/tF1+xjzC4Rg90uhj3CYMgvr8yaCByTS9mqdvsLjqubv+eCuOrsnmG/ERsdZmLW6NpmMxElXwJLhMqY2wptyJUNfoculRlEhMiJBGCROqJZPTJrBnfVBStzssafq6ll/3WrEroQkrz2qTSvFX3mmg0kZXoYJs0rZDyu8iAIPE9wmQptj5+VBHl2ShbbvDvrbGd/BN05S/XtbDpzg/PlcgfMhz9H4VynIH/4K856Yb0OqfyymiENUe+T2Q2Iv/e2vXJYofbIVRETpHyGbz8Xw+5GDKMvRhSZZkCdl8Pp6/S0Bpn9tgyEOWJrByiIs+G2P3IpQnllCdE2QwTaezUToZTU5vJmn2TZql6ThN098hgVCrvws7fQ5rO/Rn6ewt4HEwrXs2FGNJrGww6j9C7UlS8BdWMSrpLIEKvZdr/EoqdM46yOBnS+JDXGv7qkmuGaBoOiyxCqmwzGdtfWdRVEAGJ7x/0nTW1J50LCbg0W337hVcyYHbyZuJvMQtlrau0JC4jicg8od5cJp219xoJ1oZtTgiu8EDBtzcEqWLs9b9+GBdJZmUH3+7OXhUQVQDN8UQfjqY1HcD/F6Kbqgo9teVjfPdj9lPel1QYYNH8V7mGzRKXBSyLNGsUZxfLcSlzQN3FYl7a8qWs1IXqoahYmVdvEsGGfIC840NJPzOE1ZjcVNoH4/Wzm61Qi/QqNpqQz6er6SRa3a1nnCfCF/YOhod8+QT3qksJ/RJ9LPaWcY3RvTpvHjUVAgZyFaSdC72QyQGmuSLjXnu+pqM0169Mmf1MuKslkpGzvpB5kuWZTKwuhfwNAf9/68Xcq8Nwic6qUupDbt51GrTi7sXfwLZ883b6fs+gYKnILuDpllKj7eubFtefgjodp2vbKXTcsl6uWvYgfi3gmwlS49faPnoU+/0x+Jrl/dfdtAvSsOmvZVl4H+QwAZ3h1eI9r5NoECp0MXyus2LrojRDT/icPiNB7XJ/sR5nmNNX4wdWsfVL9c8lcv+/aCKbgVOPvI7jXzsCrURlDj1ca2BUpp16LyseyZ//gReWkhY
+sidebar_class_name: "post api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add item to cart"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/cart/{cartId}/items"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Add a product to the cart. If the product already exists, the quantity will be increased.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"cartId","required":true,"in":"path","description":"Cart unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sku":{"type":"string","example":"120P90","description":"Product SKU (Stock Keeping Unit) - must contain only uppercase letters and numbers"},"quantity":{"type":"number","example":2,"description":"Quantity of items to add to cart","minimum":1}},"required":["sku","quantity"],"title":"AddItemToCartDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Item added to cart successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","items":[{"sku":"120P90","name":"Google Home","price":49.99,"quantity":2}],"subtotal":99.98,"discounts":0,"freeItems":[],"total":99.98,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-15T10:35:00.000Z"}}}}},"404":{"description":"Cart or product not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart or product not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

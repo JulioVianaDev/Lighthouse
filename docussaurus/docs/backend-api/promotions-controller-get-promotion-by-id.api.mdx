@@ -1,0 +1,71 @@
+---
+id: promotions-controller-get-promotion-by-id
+title: "Get promotion by ID"
+description: "Retrieve a single promotion by its unique identifier"
+sidebar_label: "Get promotion by ID"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVW1v3DYM/isCP7WAL9FdnGz1t7y02Q3DkDUJ1jYIAp3Es7WzJUeibjUM//eBvksubdJuq7/Yokjp4cOHdA8Gow62JesdFPAeKVhco1AiWlfWKNrgG8+7YtEJS1EkZ+8TCmvQkV1aDJCBbzEodpobKODiISSeekfB1zWGuxLp0X7SzQ1k0KqgGiQMEYqbHpxqEAqwvBXwPtmABgoKCTOwDK5VVEH2FeLHQ58DE6+ur+dnryGDqCtsFBQ94GfVtDXfc3go8edcygnO3iwm+dTkE/XT9GiS50dHh4d5LqWUkAF1LXtHCtaVMAy3DC623kWMfOBMSn59C1TYEmpETFpjjMtU1x1koL0jdMSxqm1rq0f+9v+KfED/EuKeqfm/uE+uP959uDt/e3X3EbIHik9SJw7Eufdc4F98g1EsfRBUcbmtRuGXYvaM6ReilDOiVd0Y7V3djVGL1P2RlCNLHRQHGZRIu/UsA1KhRLpcJShgOpMXbxiu0mTX+FBuHVARmmOCAmZylk/kdDI9vJrK4kAWUu5JKT9BBqk1/+428JNBLvPv1cl5EkufnPnB0kRSlOKpNwhFLvMMGoxRlfjNSzAEH6CA3z2Jd6Nt2CIlVXJDwGPnRbjl86jyXP8SaewdqqCA/Z3Tfm/NwFrHsH5oqRRqdlpPnxXzDNdY+7ZBR+JyjACWdkSdgqXuknPcCFyNsp2QX+Eufc5rgSqM3b/5eOdDo7gSv/55tdNfRdQCZ2Xd0nM4WRrb7zdbVlT5FFGcKL1CZ8RppeoaXYni+GIuzrxODG8k/xn+U8/M08bVPHV9lPKTG3SFeuUTidhFwmZPXFU2jqFt8GtrMAp0pvXW0aYVGuVUaV3J+yZpipmIlW9bNmkVeL1jPtv0QfBM1OixvS6Kvy1VQiXyjSKrhbFR++RIPNHVHmTABdvkNd2TWwUqzQpk6lofqVEj+dsGPkf6cjDPz75mqN/J+Een+raEhJ9pv62VdTBkG0n1W/19IdIMCmtYqpWPxHt9v1ARr0M9DGy+Txg6KG5uM1irYNWCdXDTg7GRvw0US1VH/E4er95vfwuvxX8a+y8msDUqx1N4rerEK8hghd3m7zPcDhlUqAyGEd9m41hrbOlJyLPRMDzt0vO3VzAM/wDL/X7u
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get promotion by ID"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/promotions/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Retrieve a single promotion by its unique identifier
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"id","required":true,"in":"path","description":"Promotion unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Promotion retrieved successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","type":"BUY_X_GET_Y","name":"Buy 3 Google Homes for the price of 2","description":"Buy 3 Google Homes and pay for only 2","buyQuantity":3,"getQuantity":2,"targetSku":"120P90","active":true,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-15T10:30:00.000Z"}}}}},"404":{"description":"Promotion not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Promotion not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

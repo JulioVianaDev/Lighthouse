@@ -1,0 +1,71 @@
+---
+id: products-controller-delete-product
+title: "Delete a product"
+description: "Delete a product by its SKU"
+sidebar_label: "Delete a product"
+hide_title: true
+hide_table_of_contents: true
+api: eJyNVE1PHDEM/SuRTyClsCAunRsFKtFWFSqgHtCqCol3J92ZJMTOltVo/nvl7CBWQD/mMvnwi+33bA/gkGz2iX0M0MA5dsiojEo5umJZ3W+UZ1LXn29BQ0yYjVheOmjgamtCZzFwjl2H+Yer8OkCNCSTTY+MmaC5GyCYHqEBWhXQkPGh+IwOGs4FNXjxnwy3oF8ENb0nQai9a452pT4jJh+W6jZ43gcNZFvsDTQD4KPpUydujo5nV+9noIE3qbrl7MMSxnEuzinFQEgCOZ6dyO9tp9uUnKJiLRItStdtYNRw8jdQiKwWsQQHGmwMjIHF2KTUeVsZPPxJghjeinwAYsOFzqJDaE5mJxp6JDJL/IMLzDlmaOBrZPWxno3108BmKdTDJCfBXN7iNoqA29SqTNxCA4dPVocDrcootGJeP4lXcic266NX+pzjGruYegysrisChGNCW7LnzbVkuGXaVA7fcVzhc/KS1T2ajBn0tPgYc28YGvj0/eZZwJY5gWTlwyIKnD1Xpb/4ZcttLITqg7ErDE6dtabrMCxRnV5dqvNoi4RXqX8V/1kU3nlr6nZN1SJmxS2qHQ+2RbuKhRVtiLE/UDetpwpNOa69Q1IYXIo+MFV8b4JZSrE+0asVtTHV+rUmyz7l2EdxSFqZ4GQvRFWLyR2pX55bZQrH3rC3ynmysQRWO1V1ABpEsG1eRwezqf6MlfoT6lIk7k0lf+rGly3/kp7huYL/MR4mmRgf+TB1xgfpk1o2w1RiO4WooZE5MNfQRmK5GoZ7Q3ibu3GU44eCeQPN3VzD2mRv7kXquwGcJ1k7aBamI/xLtHvfphGzr/5jhLwZ/XRowkaYNV2RHWhY4WYaZON81NCicZhreNubU2sx8Q7mVeuPu514fvHl4uYCxvE3RGftDg==
+sidebar_class_name: "delete api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete a product"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/products/{sku}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Delete a product by its SKU
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"sku","required":true,"in":"path","description":"Product SKU (Stock Keeping Unit)","schema":{"example":"120P90","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"204":{"description":"Product deleted successfully"},"404":{"description":"Product not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Product not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,71 @@
+---
+id: cart-controller-remove-item-from-cart
+title: "Remove item from cart"
+description: "Remove a specific item from the cart by SKU."
+sidebar_label: "Remove item from cart"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVW1v2zYQ/ivEfWoBOqYzOVv1LcsLkK0YgibBgBXBQJNni7NEKuTRqyHovw8nqXG6ZO0af7FI3hufe+5hBxaTia4lFzyU8AGbsEOhRWrRuLUzwhE2Yh1DI6hCYXQksdqLm1/vjkBCaDFqdr2yUMKZjnQWPMVQ1xj/jEOsK8LmMoaGD0FCq6NukDAmKD924HWDUAKHvbIgIeJDdhEtlBQzSnBcVKupAvmvSjmeyN49ZBTOoie3dhjFm7u7q/O3ICGZChsNZQf4STdtzWmWS4U/FUrN8PjdalYsbDHTPy5OZkVxcrJcFoVSSoEE2rdsnSg6v4G+l491pm3+riKvY7DZEMMlKIgRkRFNM+LxUpmLY3X97qVC7jl3aoNPmNjlWCn++zInAz5lsodUImVjMKV1rus9SDDBE3pid922tTNDG+d/JY7RvVRWB87+fwyZNtziewkpryiQrqFUEqxLJmRPaVitIw4EmSwPZiaiJrSnBCUcq+NiphazxfJ2ocofVKnUkVLqD5CQW/sfZsXy0aznn4RCFc/BGlgU4shyH0isQ/b2lfgk0pTTWbAIZaEKCQ2mpDf4tTwYY4hQwm+BxOWw10/1kt4wLMNswD0HoypwByzWSDjMElVQwpwt5t04Q/18QH7epW3umV8Yd5+HLceazXeLZzw9xx3WoW3Qk7gZPIDJltDk6Gh/w7cdKacHFs0obPEABN9whTpiBDl9XIbYaG7LL7/fHphcEbU8UOD8OrA7ORoo/95tKqpCTih+1maL3oqzStc1+g2K0+srcR5M5vKGNjwXg8A9oNHUPjUV6xAH5XqSwVRotiGTSPtE2ByJ28qlwbWNYecsJoHetsF5SoN/o73eOL/hc57nJEWqQtvyFsOeJJ80gRMmKbS3vGagBospXRJ/O6qEzhQaTc6Iz7MgnjCMVZUbNt5rcaQmLmrDXGTo2pCo0QP4kypNon1Q6klbvsCoO1D6e1V+ah7hJ5q3tXYeejmSqZs4OLFUQvmo5KMASChZM+8lVCERG3bdSie8i3Xf8/ZDxrgfp3+no9MrpsPHjnWCvy2Ua10n/Mpl3nyY5Pit+Nab8OJFpk3tWRZ3us68Aglb3B9eJn4DXlXSt1+AVxTFkPb3vYQKtcU4ADaenBqDLT3xeSZe/VMpOb94f3F7AX3/Dyi8sag=
+sidebar_class_name: "delete api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove item from cart"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/cart/{cartId}/items/{sku}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Remove a specific item from the cart by SKU.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"cartId","required":true,"in":"path","description":"Cart unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}},{"name":"sku","required":true,"in":"path","description":"Product SKU to remove from cart","schema":{"example":"120P90","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Item removed from cart successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","items":[],"subtotal":0,"discounts":0,"freeItems":[],"total":0,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-15T10:45:00.000Z"}}}}},"404":{"description":"Cart or item not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart or item not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

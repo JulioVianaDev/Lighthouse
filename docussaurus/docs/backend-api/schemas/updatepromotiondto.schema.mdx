@@ -1,0 +1,33 @@
+---
+id: updatepromotiondto
+title: "UpdatePromotionDto"
+description: ""
+sidebar_label: "UpdatePromotionDto"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"name":"Buy 3 Google Homes for the price of 2","description":"Buy 3 Google Homes and pay for only 2","buyQuantity":3,"getQuantity":2,"triggerSku":"43N23P","freeSku":"234234","minQuantity":3,"discountPercentage":10,"targetSku":"120P90","active":true}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"UpdatePromotionDto"}
+>
+</Heading>
+
+
+
+
+
+<Schema
+  schema={{"type":"object","properties":{"name":{"type":"string","example":"Buy 3 Google Homes for the price of 2","description":"Promotion name"},"description":{"type":"string","example":"Buy 3 Google Homes and pay for only 2","description":"Promotion description"},"buyQuantity":{"type":"number","example":3,"description":"Quantity to buy","minimum":1},"getQuantity":{"type":"number","example":2,"description":"Quantity to get/pay for","minimum":1},"triggerSku":{"type":"string","example":"43N23P","description":"SKU that triggers the free item"},"freeSku":{"type":"string","example":"234234","description":"SKU of the free item"},"minQuantity":{"type":"number","example":3,"description":"Minimum quantity to trigger discount","minimum":1},"discountPercentage":{"type":"number","example":10,"description":"Discount percentage (0-100)","minimum":0,"maximum":100},"targetSku":{"type":"string","example":"120P90","description":"Target product SKU for the promotion"},"active":{"type":"boolean","example":true,"description":"Whether the promotion is active"}},"title":"UpdatePromotionDto"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

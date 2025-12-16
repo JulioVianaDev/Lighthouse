@@ -1,0 +1,38 @@
+### Cart API
+
+@baseUrl = http://localhost:3000/v1
+@contentType = application/json
+
+### Create cart
+POST {{baseUrl}}/cart
+Content-Type: {{contentType}}
+
+### Get cart
+GET {{baseUrl}}/cart/{{cartId}}
+Content-Type: {{contentType}}
+
+### Add item to cart
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "120P90",
+  "quantity": 3
+}
+
+### Update cart item quantity
+PUT {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "120P90",
+  "quantity": 5
+}
+
+### Remove item from cart
+DELETE {{baseUrl}}/cart/{{cartId}}/items/120P90
+Content-Type: {{contentType}}
+
+### Delete cart
+DELETE {{baseUrl}}/cart/{{cartId}}
+Content-Type: {{contentType}}

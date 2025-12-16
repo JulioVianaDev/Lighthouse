@@ -1,0 +1,15 @@
+/backend/node_modules
+/backend/dist
+/backend/coverage
+/backend/logs
+/backend/tmp
+/backend/package-lock.json
+
+/types/node_modules
+/types/dist
+
+/node_modules
+/package-lock.json
+/docussaurus/node_modules
+/docussaurus/.docussaurus   
+.env

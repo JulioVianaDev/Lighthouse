@@ -1,0 +1,71 @@
+---
+id: products-controller-get-product-by-sku
+title: "Get product by SKU"
+description: "Retrieve a single product by its SKU (Stock Keeping Unit)"
+sidebar_label: "Get product by SKU"
+hide_title: true
+hide_table_of_contents: true
+api: eJylVNFu1DoQ/RVrnkAy7Rb1pXmj5cKFIlSxrXioVsh1ZhOzicd4xgurKP+OJpuqK1oQundfNrbneM6cOZ4BamSfQ5JAESr4hJIDbtE4wyE2HZqUqS5ezN3OBGGzvLwxz5ZCfmMuEVOIjbmJQZ6DBUqYnd7zroYKrvY4vqAomboO85cGZd493y03BSwkl12Pgpmhuh0guh6hAp7OMn4rIWMNleSCFoLyS05asL+Qni/9Ezf2LfYOqgHwh+tTp2lOXi6uzhZgQXZpSis5xAbGcaXJOVFkZIW8XCz07+mkeVasNly8R+Z16bodWPAUBaMo0qXUBT9pc/yVFT48xWiYKj8gNuvxlkg78S/1qJrl4BGq07Ojs7NRfxZOF6e/JxhJzJpKrP8rJ3FS+IJqTbo4tdAjs2vwNykwZ8pQwUcS82baG2eW4hptM8yOYljpXdKS2qVBmfwgLVRwfB9yPPCmjNo/zNt7l5Tcacz25JERXuMWO0o9RjHLCQHaTEZfcpDdUsvbt9RNrXohtMGHyrWkO3QZM9j54w3l3glU8P7z9YNTWpEEWlKIa1K4BJks9SE0rbRUGM258xuMtbloXddhbNC8unpnXpMvSm/S/RH/C1LRZR9aH4aaNWUjLZqDDL5Fv6Eihncs2B+Z6zbwBE2ZtqFGNhjrRCEKT/jeRdfoq7iX1xpuKU0Pxbus65SpJ03I1rhY61qFmiLmdGy+B2mNK0K9k+BNHdhTiWIOLHUEFrRh+7pOjhaz+ZxX86l0iVh6N4l/b3OUw2mzvLz5VaDhwcD/a1LNbRT8IcepcyHCaPe2GmYLHrjUQqXPcmWhJRY9GoY7x3iTu3HU7W8F8w6q25WFrcvB3akVbgeoA+t3DdXadYx/qOXZp3nWPTd/McueZD9vuqijZ+u6oiuwsMHdPFHH1WihRVdjnujtT155j0kOMI/mwnj4TN/+cw3j+BMvviUO
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get product by SKU"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/products/{sku}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Retrieve a single product by its SKU (Stock Keeping Unit)
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"sku","required":true,"in":"path","description":"Product SKU (Stock Keeping Unit)","schema":{"example":"120P90","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Product retrieved successfully","content":{"application/json":{"schema":{"example":{"sku":"120P90","name":"Google Home","price":49.99}}}}},"404":{"description":"Product not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Product not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,71 @@
+---
+id: promotions-controller-delete-promotion
+title: "Delete a promotion"
+description: "Delete a promotion by its unique identifier"
+sidebar_label: "Delete a promotion"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVE1v2zgQ/SvEnFqATpRCSXd168YpkEVRFG2CPQTBYiyOLW4kkiGHbg1B/70YSY2dpC3a9cXicD7evHmcHgylOtrA1juoYEktMSlUIfrOi1GtdspyUtnZ+0zKGnJs15YiaPCBIorTpYEKPnwLSefecfRtS/FfMyZ8uAINASN2xBQTVDc9OOwIKrAGNES6zzaSgYpjJg1WIAXkBvQTnA8Jn+NSL66vL5cvQUOqG+oQqh7oC3ahlTqnpwX9URbFgl79uVqUJ6Zc4OuTs0VZnp2dnpZlURQFaOBdEO/E0boNDMOtgEvBu0RJEr4qCvn7Eaipa6NSrmtKaZ3bdgcaau+YHEskhtDaeiTv+L8k4f338PYwp5goGeSnoSzKn1V3ntXaZ2f+b0lGzuncG4KqLEoNHaWEG/phEYrRR6jgvWf1drQNM1LGjYwZHuSU4FbyceNFMhNPoyi4gQqO937HvTWDDJHi9ptWcmzFaXvyTA9L2lLrQ0eO1acxAmRmieocLe8+SZvT5HCkc8H+jvYMSGsrwjiqevp462OHDBX8/c/VXhANcwBpzLq1l3C2POrqnd003PicSP2F9R05o84bbFtyG1JvPlyqpa+zwMP5GTzGf+6FfJ5czaGrWvuouCF1UKFuqL7zmVXaJabuSF01No2hIfqtNZQUORO8dZzG+A4dbqzbyL3JNSetUuNDEFONUc575rVCZ+QsRI0ec7mkPltuFGb2HbKtlbGp9tmxOpDWEWiQgU19nRwVswixFhEKdcEn7nAkf378z7fOU4L6vZB/c0fNg2P6wsehRetg0JOQ+ll1j9SpobJGNNr4xHLX9ytMdB3bYRDzfaa4g+rmVsMWo8WVTP+mB2OTfBuo1tgm+gn8Fx/nLfdS/dIW+24DsxGdrJUttllOoOGOdtMyHW4HDQ2hoTjimy7e1DUFPgh5thOGw+e5vHh3cXUBw/AVl8ckQg==
+sidebar_class_name: "delete api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Delete a promotion"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/promotions/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Delete a promotion by its unique identifier
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"id","required":true,"in":"path","description":"Promotion unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Promotion deleted successfully","content":{"application/json":{"schema":{"example":{"success":true}}}}},"404":{"description":"Promotion not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Promotion not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,71 @@
+---
+id: cart-controller-update-cart-item
+title: "Update cart item quantity"
+description: "Update the quantity of an existing item in the cart."
+sidebar_label: "Update cart item quantity"
+hide_title: true
+hide_table_of_contents: true
+api: eJydVl1PKzcQ/SvWPIG0ASdsaNk3LvS29FYVuhBVKkKVszvJ+mbXXuxxIIr2v1fjXZLlo7S9vJDYY8/MOWeOs4UCfe50Q9oayGDWFIpQUIniIShDmjbCLoQyAp+0J22WQhPWQpsYkytHR5CAbdApvuKqgAwulKMLa8jZqkL3V4h38uIVYQ0JNMqpGgmdh+xuC0bVCBnwXVcFJODwIWiHBWTkAiagubBGUQnJq2r5ThGMfggodIGG9EKjEwez2dXlISTg8xJrBdkW8EnVTcVpplOJP6ZSjnByNh+l4yIdqR/Gp6M0PT2dTtNUSikhAdo0HO3JabOEtr3v6kJPn2yx4Stfl5lbQ2iIt1TTVDqPgBx/81zqdlBLf7Wdf8OcGA7H8JFGH+NWYRDU508GDYwn8vpMvsHi2tki5CRuvszEwQ3ZfCW+IDbM2MxoOhQjUQdPgstU2ghrqo0ITYMuVx5FhcSECGUKYUI9Z3LaBJ5FMCip2x2WdPK6lt/xcS+fhXU7rUTxQAK1NroONWTjth0SfhfbH6S9T4A0xb5nL2R0SRbatjvtG2t8h95ESv73jkyibDspFsKHPEfvF6GqNvA/qNu1vAVd/Hcxce5O65HdPYW99H+2dlmh+MXWGPWgc4QsPTs6OxsyMGUR+jAnS6qCbMIB0wQK7XMbDHnIZAILh3jVp2PwXsbmDrn/c4IMJnKSjuR4NJ7ejmV2IjMpj6SUf0ICPUzvhKX7sLaDP5XpPyBuXQe6sSQWNpjiO5H2pCj4C1swKDJNoEbv1RI/yoPOWcdKtCQ+x7W2r5fUkrGJdsPyqpFKy1w2IQ4j+0wGx7x9vO08qT3uCEzAo1s/21ZwFQeux29G8RLXWNmmRkPiJp6ASB3mwWna3HCTnVxVlOGI7Ar3/XNjc1QuDln34bN1tWI2fv3jdm9OJVED3BPD93XvTj8NsHupt72YTlo21oWNg91P2G96WVJpg0fxSeUrNIW4KFVVoVmiOL++Epc2D9xVJO2tG1vOSl1oMQzdecAgQ15ivrKBhN94wvpI3Jbax6ONs2tdoBdoisZqQz6er5VRS7azpnM6nwhf2iY6HPPkE96pLSf0STSyxlnGN0b06bx41FQKFcjWinQunsdHDPTITxrz3PU1PpK9clXOymXEG+upVpGzfob7l3PncjsDfI3Tdj8E3/vc9vwTPtFxUylt2KqjHre9gHt9J5DtntVOw/cJlNYTR2y3c+Vx5qq25eWHgG7TucZaOa3mrIm7LfsLfy4gW6jK4wfdHHztjfxQ/NvL/G4H/aIyjNlaVYG/QQIr3Ox/H7T3bQIlqgJdLK/bvOiKGN3yFfvDbzymTZ5PnOc5NvRh7NAdrmc8ePP+7a+jGYFTj/x7RT12ddqISRzsuLaFSpll6Kyqu5L//gaVSi/A
+sidebar_class_name: "put api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Update cart item quantity"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/cart/{cartId}/items"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update the quantity of an existing item in the cart.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"cartId","required":true,"in":"path","description":"Cart unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"sku":{"type":"string","example":"120P90","description":"Product SKU (Stock Keeping Unit) - must contain only uppercase letters and numbers"},"quantity":{"type":"number","example":3,"description":"New quantity for the cart item","minimum":1}},"required":["sku","quantity"],"title":"UpdateCartItemDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Cart item updated successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","items":[{"sku":"120P90","name":"Google Home","price":49.99,"quantity":5}],"subtotal":249.95,"discounts":0,"freeItems":[],"total":249.95,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-15T10:40:00.000Z"}}}}},"404":{"description":"Cart or item not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart or item not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

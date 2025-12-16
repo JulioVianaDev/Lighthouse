@@ -1,0 +1,71 @@
+---
+id: cart-controller-get-cart
+title: "Get cart by ID"
+description: "Retrieve a cart with all its items, subtotal, discounts, free items, and total. Prices are returned in dollars."
+sidebar_label: "Get cart by ID"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVd+P2zYM/lcEPrWAklNS59r47Xa3dhmG4dDeYcCKYFAkJtZiSz6JShsY/t8HOr4f6F23YS/zix2RFMmPH790YDGZ6FpywUMJH5GiwwMKLYyOJL44qoSua+EoCUfYJClS3lAgXUthXTIhe0pSbCPivYP2VgweU3EdncEkdEQRkXL0aIXzwoa61jFNQUJoMWrOvrJQwqWOdBk8xVDXGP/YIfEJSGh11A0SxgTl5w68bhBK4BpXFiREvMsuooWSYkYJjptpNVUgv+mQ7xPZu7uMwln05LYOo3h1e7u6eg0Skqmw0VB2gF9109acZrFQ+K5QaoLz5WZSzGwx0W9n55OiOD9fLIpCKaVAAh1b9k4Und9B36+5rtQGnzDxhXOl+PVCPXGE3YqUjcGUtrmujyDBBE/oicN029bODFCd/Zk4tnup2A6c/fclDxMbEE37DCXM5up6yYYR4A8h7GoUP4UGeQg8TSiL5XS5lHCXtSdHRyjfcKv3tIByxg5vJTzQ4yGEWbIaU64ljP7L5XT5ToKJqAntBUEJczUvJmo2mS1uZqp8o0qlpkqp30FCbu333BYPbj0/EgpVfAdxH0hsQ/b2P4KcSFNOl8EyHqqQ0GBKeocv3Y8xhggl/BpIvB/O+rE+0juGYuAxrPkSqgKPb4cn0lMFJZyx+aw7kb1njmI83G9CjjW7HGbPmH6FB6xD26An8WmIgGFOaHJ0dPzEbZ2IqQfOTSjs8bFjbmWDOmIEOX68D7HRjPvPv9088r0iaoG7cX4bOJwcDWvzi9tVVIWcUPygzR69FZeVrmv0OxQX1ytxFUzm8ga8n29qYLDp5GqfuoptiIIqFE8ymArNPmQS6ZgIm6m4qVwaQtsYDs5iEuhtG5ynNMQ32uud8zu222xYxFIV2paPGOok2dIETjiKWhsDAzV4jOnSKJGZQqPJmQdNFE+oxDrHAzv1NZuqkXTaMOkYujYkavQA/v3mIZ0keHMUq6tvwekeSfs/aPY4eMKvdNbW2nno5YmI3cjZkdISylGi1xKqkIgtXbfRCW9j3fd8fJcxHk96cNDR6Q1z53PH6sHfFsqtrhP+DQCvPo7q/1r8k7q/WPl4qD0r7kHXmX+BhD0eH/9j+nUvoUJtMQ7lnYwXxmBLT8KeCUj/dK0//HgDff8XCXJ/EA==
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get cart by ID"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/cart/{cartId}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Retrieve a cart with all its items, subtotal, discounts, free items, and total. Prices are returned in dollars.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"cartId","required":true,"in":"path","description":"Cart unique identifier (UUID)","schema":{"example":"550e8400-e29b-41d4-a716-446655440000","type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Cart retrieved successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","items":[{"sku":"120P90","name":"Google Home","price":49.99,"quantity":3}],"subtotal":149.97,"discounts":49.99,"freeItems":[],"total":99.98,"createdAt":"2024-01-15T10:30:00.000Z","updatedAt":"2024-01-15T10:35:00.000Z"}}}}},"404":{"description":"Cart not found","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

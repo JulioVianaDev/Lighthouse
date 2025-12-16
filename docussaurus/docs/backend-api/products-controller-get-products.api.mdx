@@ -1,0 +1,71 @@
+---
+id: products-controller-get-products
+title: "Search and list products"
+description: "Get a paginated list of products with optional filters (search, price range, expiration, sorting)"
+sidebar_label: "Search and list products"
+hide_title: true
+hide_table_of_contents: true
+api: eJy9VlFP5DYQ/ivWPN1JWdhd6AN5u+MopbqjK0HVB4SqIZlNXBLbZ0+2wGr/ezVO2IQDUlhV3ZdNHI+/zzPf2N8acgqZ1461NZDCKbFC5bDQBplyVenAyi6V8zZvMg7qb82lsnE6VmqpKyYf1IdA6LMyUc7rjJRHU1Ci6M5pjzI1UcF61qb4CAlYR+3oWQ4pLLqVj61hb6uK/J8F8eMoJODQY00CA+nVGgzWBCm0gJCAp++N9pRDusQqUAJa9vG9IX8PyQ+7u4hBisnXim3Hvt/bzb2KqycQspJqhHQNdIe1qwTx1Nqiko987yID9toUsNkkW1K1NgtJwDtpfdNG103dJa9j9UEblduqQh8+vsxoNt1yMU19Q/4pF7zbiQve7cZllEyvhAtGz+8tm8SoHJnU0vqBrLb8zi5+a7+3RXmFJMyn88PJdDaZzkbL2AOcmPydXE9M/p8xnc0nB+NMrc/Jvzeb1rOKgZGj6zvtJSJRBxMMGSRApqkhvYrgE5w8QNI+PkxQ+nQws30WXAnbZuFxnX4gTrke26LD4r0aXmBBqlVhu8X2OJOPw03WbdtBOpMFlthUHJ97UY9JWnhd6If3cjtvadml0kx1UI4iP3oDs2ky3vvXwiQ4awIFWWU+ncrfU/yvPx7onthrWlGuQpNlFMKyqSrhnVnDZFiWQOcqncUM7v8VZJ31S2JZQ46M8ZQOtw2kMJtPF0fTTibbI1T9YuMhG0UC6eHR3tGRJLaNOTw4nx8s+phvmH229lYtvO1jfjo4ilHXCdTE2MKuW61I0koM53THi/jeFYUtYwXpPH5deFpp24TBjE37S4CxkKsGtp3RopRWrquCON5JXEIK+8PmIb96vKMaX8nX1exZ+b/QiirrajKsLmIEyCYCZY3XfH8hSW2rh7EYE7a31OdbEnJD6GPTtw8/W18jQwq//nHZnxUlsxO5gjZLK+GsOfbzV12UXNomkPqM2S2ZXB2XWFVkClKfFmfqi80aoffYL0/5H1spNbdT8+HU2GlckhogZCVlt7ZhFe4DU72nLksdYqjzdqVzCopM7qw2HGJ8jUZ6tdjKM1GhtM7JUIZe3p23tRXAkCg0ubxLouKMDq5zKdiwrZF1pnIdMtsYVgMh70ECUrB2X7O9aSd5zETykjpnA9cYk99psfMPAhuN0aD8T9K07pvnf3FUXdGZ7njfVagNbJJWhOtOqk/VXNrAMrZe32Cg33212chwe2KJgHMd8KYanGivbu/NlupFjrd0P/RyK6wamQRyHLydw1v80wj8wLXtSuANpmmMQG/VdiSwk0MaYfTcr+1IbAc79CZarTHbNVuvOqAR7EertSPmqCcZge28wY6oI27jXzA7a9PjXsuL1wIM6dX1JoGSUFIi50Ub9ynLyA3F8sw3bIZX6enJJWw2/wDsOPth
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Search and list products"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/products"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Get a paginated list of products with optional filters (search, price range, expiration, sorting)
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"search","required":false,"in":"query","description":"Search term to filter products by name","schema":{"example":"Google","type":"string"}},{"name":"minPrice","required":false,"in":"query","description":"Minimum price filter (in dollars)","schema":{"example":10,"type":"number"}},{"name":"maxPrice","required":false,"in":"query","description":"Maximum price filter (in dollars)","schema":{"example":100,"type":"number"}},{"name":"expirationStart","required":false,"in":"query","description":"Start date for expiration filter (ISO date string)","schema":{"example":"2024-01-01","type":"string"}},{"name":"expirationEnd","required":false,"in":"query","description":"End date for expiration filter (ISO date string)","schema":{"example":"2024-12-31","type":"string"}},{"name":"order","required":false,"in":"query","description":"Sort order for products","schema":{"example":"price-asc","enum":["name-a-z","name-z-a","price-asc","price-desc","expiration-asc","expiration-desc"],"type":"string"}},{"name":"page","required":false,"in":"query","description":"Page number for pagination","schema":{"minimum":1,"default":1,"example":1,"type":"number"}},{"name":"pageSize","required":false,"in":"query","description":"Number of items per page","schema":{"minimum":1,"default":10,"example":10,"type":"number"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"List of products retrieved successfully","content":{"application/json":{"schema":{"example":{"data":[{"sku":"120P90","name":"Google Home","price":49.99},{"sku":"43N23P","name":"MacBook Pro","price":5399.99}],"metadata":{"page":1,"hasNextPage":false,"total":2,"hasPreviousPage":false}}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

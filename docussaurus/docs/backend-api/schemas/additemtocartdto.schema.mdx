@@ -1,0 +1,33 @@
+---
+id: additemtocartdto
+title: "AddItemToCartDto"
+description: ""
+sidebar_label: "AddItemToCartDto"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"sku":"120P90","quantity":2}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"AddItemToCartDto"}
+>
+</Heading>
+
+
+
+
+
+<Schema
+  schema={{"type":"object","properties":{"sku":{"type":"string","example":"120P90","description":"Product SKU (Stock Keeping Unit) - must contain only uppercase letters and numbers"},"quantity":{"type":"number","example":2,"description":"Quantity of items to add to cart","minimum":1}},"required":["sku","quantity"],"title":"AddItemToCartDto"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

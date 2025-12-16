@@ -1,0 +1,71 @@
+---
+id: checkout-controller-create-checkout
+title: "Create checkout from cart"
+description: "Process a checkout from a cart by cartId. Fetches all items from the cart and applies all active promotions automatically (BUY_X_GET_Y, FREE_ITEM, DISCOUNT). Returns detailed breakdown with original prices, discounts applied, and promotions used. Prices are returned in dollars."
+sidebar_label: "Create checkout from cart"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVlFv2zYQ/ivEPW2A7Mqp09Z6S5yk87C1WeJi64IgoMWzxYUiVfLkVDD834ejZFtJuiEb9rg8xBJ51N19993H24DCkHtdkXYWMrj0LscQhBR5gfm9q0ksvSv5XXoSiyb+ztRQXCDlBQYhjRGasAytIRXYmkqrhKwqozsbmZNeo6i8Kx07C0LW5EpJOpfGNOK700+f7367e38+v/uciIur8/O72fz850Scza6nHz99mH8/FFdItbdBKCSpDSqx8CjvlXuw4kFTIZzXK22lEZXXOYZEKB1yV1sKXSgqiXH1gqgDqqG4jPZCehQ++kAltBXKGSN9GEICrkIv+chMQQbTDpyps+SdMejvco+ScLcBCVTSyxIJfYDs5jYBj19qDHTqVAPZJr5qjwoy8jUmkDtLaIm3Yqx59Pbqj8B12UDICywlP1FTIWTgFn9gHv14jo00Bt5ty9OzC+S1XUEC+FWWleGl4+MU343TdIBHk8VgPFLjgXw7ejMYj9+8OT4ej9M0TSF5wowpF3V2Jsg9psZQnOwZoO2h/g/aGLGIBWdGoWpL1K9/W5IhbLdJD46bXQ63CZCmGPH0Ebhn5GC7bU+FytnQpn6UjvjnSdi7WA9xhDrnp2VtTAP/APg9gBvQ6uUwRmggu9lAuK8hg9FRejnhDStLzu29cyuD4gdXYqymzhGy8WQ4mSTwpZaWNDWQvU5gx+7L1mTENm8T2HH8pIVzf3aP9H4DTutGvBY9h0EsnY81i36FW4oj2N4msPSIsy7w2wRCvSBH0jz3Gvb+OoPJZDh51/Me9u5vXo7bCJIdf3uycMDsZYk8pfA3TkU1kE087axp4qlF3fzSB36FdHg/SoCkXyFdP65mq29tNzOCrR6oE4IMjtKj8SAdDUbH81GavU6zNB2mafp7ZPE2gXGaPmfuzK6l0axDVU1CSZL/kqyBJNVh6hTzKk0TKDEEucJDq4lQuNooYR1xy2JZUcPth947z8BJJa5a+TqEPP5Gs3Hj80eWrrZKON9KgQ7dJ/+L+Me9+FuHUVe0Ei/px0N0cEjvgyNxEde2XXYkVyHCs5PzW/ZKhWP+Vi60+k4FZPAqP0h+QL9u9X4DtTe8ux49o+EZrtG4qkRL4jqeiC0XMK+9puaaMWgVTUahGpC7xwM8nPcCpUfPVI0PF86Xkon246/zQ+cURFXUVkb36nD7nB+g3d0WL9OybQLaLl28XDph/kmvCipcHVCcyvwerRLTQhqDdoXi5HImzlxec6axzs8vFceRUGuq+qb7fu552N87oQmE5VDMCx3i0cq7tVYYBFpVOc0XPp8vpZUrbVe8r+qcQsJMrype4tRD0ruP9qMBYx4tOnehZdh+XNlPFaJHYZ4RuPZtXqNh2pFd5kx2rgLTppSxjp2Ktbfak0mL43qK0+bQN/9PaH81oXWsJ/xKryojtWW+xi7cdL36uJ8LbuPsBjabhQz4yZvtlpe/1Oib9tZbS6/lgnl+c7tNoECp0MfmvscmsjcWZTBnz2xuao7gmbBtk92JkzzHiv7Wtq80lx+vuZ8X3chYRgkELx8gif8ziJNpxCnOlLy2ASPtqm4Fsv0m//0JSEMFDg==
+sidebar_class_name: "post api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Create checkout from cart"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/checkout"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Process a checkout from a cart by cartId. Fetches all items from the cart and applies all active promotions automatically (BUY_X_GET_Y, FREE_ITEM, DISCOUNT). Returns detailed breakdown with original prices, discounts applied, and promotions used. Prices are returned in dollars.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"cartId":{"type":"string","example":"550e8400-e29b-41d4-a716-446655440000","description":"Cart ID to checkout from. All items in the cart will be processed with promotions applied."}},"required":["cartId"],"title":"CreateCheckoutDto"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"201":{"description":"Checkout processed successfully","content":{"application/json":{"schema":{"example":{"id":"550e8400-e29b-41d4-a716-446655440000","items":[{"sku":"120P90","name":"Google Home","price":49.99,"quantity":3,"originalPrice":149.97,"discountApplied":49.99,"promotionApplied":"Buy 3 Google Homes for the price of 2"}],"freeItems":[],"subtotal":149.97,"discounts":49.99,"total":99.98,"promotionsApplied":[{"id":"550e8400-e29b-41d4-a716-446655440001","type":"BUY_X_GET_Y","name":"Buy 3 Google Homes for the price of 2","description":"Buy 3 Google Homes and pay for only 2","buyQuantity":3,"getQuantity":2,"targetSku":"120P90","active":true}],"createdAt":"2024-01-15T10:30:00.000Z"}}}}},"400":{"description":"Invalid input data","content":{"application/json":{"schema":{"example":{"statusCode":400,"message":["cartId should not be empty"],"error":"Bad Request"}}}}},"404":{"description":"Cart not found or cart is empty","content":{"application/json":{"schema":{"example":{"statusCode":404,"message":"Cart with id 550e8400-e29b-41d4-a716-446655440000 not found","error":"Not Found"}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

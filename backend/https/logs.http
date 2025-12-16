@@ -1,0 +1,12 @@
+### Logs API (if you want to expose logs endpoint)
+
+@baseUrl = http://localhost:3000/v1
+@contentType = application/json
+
+### Get all logs
+GET {{baseUrl}}/logs?page=1&pageSize=10
+Content-Type: {{contentType}}
+
+### Get logs by action
+GET {{baseUrl}}/logs?action=CHECKOUT_CREATED&page=1&pageSize=10
+Content-Type: {{contentType}}

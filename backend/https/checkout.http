@@ -1,0 +1,120 @@
+### Checkout API
+
+@baseUrl = http://localhost:8080/v1
+@contentType = application/json
+
+### Step 1: Create a cart
+POST {{baseUrl}}/cart
+Content-Type: {{contentType}}
+
+### Step 2: Add items to cart (use cartId from Step 1)
+@cartId = <your-cart-id-here>
+
+### Scenario 1: MacBook Pro + Raspberry Pi (Free Raspberry Pi promotion)
+# First, add MacBook Pro
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "43N23P",
+  "quantity": 1
+}
+
+# Then, add Raspberry Pi (will be free)
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "344222",
+  "quantity": 1
+}
+
+# Finally, checkout
+POST {{baseUrl}}/checkout
+Content-Type: {{contentType}}
+
+{
+  "cartId": "{{cartId}}"
+}
+
+### Scenario 2: 3x Google Home (Buy 3 for price of 2)
+# Create new cart
+POST {{baseUrl}}/cart
+Content-Type: {{contentType}}
+
+# Add 3 Google Homes
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "120P90",
+  "quantity": 3
+}
+
+# Checkout
+POST {{baseUrl}}/checkout
+Content-Type: {{contentType}}
+
+{
+  "cartId": "{{cartId}}"
+}
+
+### Scenario 3: 3x Alexa Speaker (10% discount)
+# Create new cart
+POST {{baseUrl}}/cart
+Content-Type: {{contentType}}
+
+# Add 3 Alexa Speakers
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "A304SD",
+  "quantity": 3
+}
+
+# Checkout
+POST {{baseUrl}}/checkout
+Content-Type: {{contentType}}
+
+{
+  "cartId": "{{cartId}}"
+}
+
+### Scenario 4: Mixed items with multiple promotions
+# Create new cart
+POST {{baseUrl}}/cart
+Content-Type: {{contentType}}
+
+# Add items
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "120P90",
+  "quantity": 3
+}
+
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "A304SD",
+  "quantity": 4
+}
+
+POST {{baseUrl}}/cart/{{cartId}}/items
+Content-Type: {{contentType}}
+
+{
+  "sku": "43N23P",
+  "quantity": 1
+}
+
+# Checkout
+POST {{baseUrl}}/checkout
+Content-Type: {{contentType}}
+
+{
+  "cartId": "{{cartId}}"
+}

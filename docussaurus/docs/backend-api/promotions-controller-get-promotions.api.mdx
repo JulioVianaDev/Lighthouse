@@ -1,0 +1,71 @@
+---
+id: promotions-controller-get-promotions
+title: "Get all promotions"
+description: "Retrieve a paginated list of all promotions"
+sidebar_label: "Get all promotions"
+hide_title: true
+hide_table_of_contents: true
+api: eJyVVW1z2zYM/is8fJYT+S1b9S1JnSy7Nucl7m1dL+eDKVjiLIksCXnxfP7vO0hOrMRdl/qLRRIgHj7AA2whpaC9cWxsBQncEXtDa1KoHGamQqZUFSawskuFRaGct6UV4wARWEceZXGTQgLT56NLW7G3RUF+nhFPuy4OPZbE5AMkX7ZQYUmQgMOMIAJPX2vjKYVkiUWgCIxg+lqT30D0CukUM1JVXS7Iq6X1T3DlMIKgcyoRki2UpjJlXULSlwuWWBfcfNMjlq6g5ps3TkC0l8FuF73AdW/++VFsty0su1SGqQzKUYOP3oAs7kKLj7E9CJLgbBUoyC2DOJa/l/E/7BN2SJby+8SmKtRaUwjLuigEubYVU8VyCTpXGN1wePpXkJu2HbzPsLaQImOTPiN5H49j+nkUxz0avFv0Rv101MOf+me90ejsbDwejeI4juH5JRefPs//mF9PZvPPED3xfFFv1FBdW5sVpH6xJYUmp5yTct5okscMjmj+hhdWqXK4abxtVWwar0W9+a3Gig1vIBlGkBEf1oMIGH1GfL+qIYH+IJ6+E7io2awJEvY1RaA9iRTOGRIYxINRL+73+uNZP06GcRLHJ3Ec/wlSOG9lpH9g5OpuMpnfzCYfD3xceSJ1h8EtyPuNmhr1t+FcfUR9Ye1KTb09ImOCOlcBi4Yr7Joq3VDT3IBq+fpqAeJNlpFvGRgNbwfDKUQglu3WcDQaDITJLlPPdm9manxg6iGCkhjbQtq2+hch5Bhu6ZGnzXovNLaMRZOoHMPU09rYOnQsdu1P0GXSVaDTo9o4uZWsZMRNA+IcEjh90cgC+fVTS6p9Iefr/hHF72lNhXUlVazuG4/mIYF07Q1v7kUqrSqxkViP7YoOKpLELgg9eanJ5uPK+hKFqV9/nx0KImd20obAVEsr7mxYhAcfTJZzbutA6gL1iqpUXeZYFFRlpM6nN+q91bXAe+qDL/FfWhEwt6Zp1/RZbZ0IOie9sjWrsAlM5Yma5SY0rs7btUkpKKpSZ03FrVpLrKQHZ3Ke1ppDpEJunZMtjV7WB9KjVqreClGNxT7cU6HWbEtko1VqgrZ1xarTnk4gAklY+67+SbxvZKilkQl1zgYusSF/r6lr4uMJ9oKg7aEZ/uAg3CeO6ZFPXYGmgl3UFtJ2X3CvqzK3gWV3u11goE++2O1ku50nUoapCbgoOvPmP6F+dxJ+E9mKNoehu8aiFpOmfb096ndm3P/E3A/UQ9wHWXgjgSH58rCLICdMyTc8tH7nWpPjjtfRrNp1pX49mcFu9y+gX/ox
+sidebar_class_name: "get api-method"
+info_path: docs/backend-api/lighthouse-backend-challenge-api-documentation
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get all promotions"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/promotions"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Retrieve a paginated list of all promotions
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"page","required":false,"in":"query","description":"Page number for pagination","schema":{"minimum":1,"default":1,"example":1,"type":"number"}},{"name":"pageSize","required":false,"in":"query","description":"Number of items per page","schema":{"minimum":1,"default":10,"example":10,"type":"number"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"List of promotions retrieved successfully","content":{"application/json":{"schema":{"example":{"data":[{"id":"550e8400-e29b-41d4-a716-446655440000","type":"BUY_X_GET_Y","name":"Buy 3 Google Homes for the price of 2","description":"Buy 3 Google Homes and pay for only 2","buyQuantity":3,"getQuantity":2,"targetSku":"120P90","active":true,"createdAt":"2024-01-15T10:30:00.000Z"},{"id":"550e8400-e29b-41d4-a716-446655440001","type":"FREE_ITEM","name":"Free Raspberry Pi with MacBook Pro","description":"Each sale of a MacBook Pro comes with a free Raspberry Pi","triggerSku":"43N23P","freeSku":"344222","targetSku":"43N23P","active":true,"createdAt":"2024-01-15T10:35:00.000Z"}],"metadata":{"page":1,"hasNextPage":false,"total":2,"hasPreviousPage":false}}}}}}}}
+>
+  
+</StatusCodes>
+
+
+      
